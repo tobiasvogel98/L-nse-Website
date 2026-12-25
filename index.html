@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lünse · Baustellen-Software vom Bauführer</title>
-<meta name="description" content="Software für Bauführer und Büro, von einem Bauführer entwickelt: Dossier, Nachträge nach SIA 118, Rechnungen und Kreditoren je Baustelle. Der Polier liefert den Rapport vom Handy. Daten bleiben bei Ihnen.">
+<meta name="description" content="Software für Bauführer und Büro, von einem Bauführer entwickelt: Dossier, Nachträge nach SIA 118, QR-Rechnungen, Mahnungen und Kreditoren je Baustelle. Einmalige Firmenlizenz ab CHF 1'990. Daten bleiben bei Ihnen.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lünse">
 <meta property="og:title" content="Lünse · Keine Regiestunde geht mehr verloren">
@@ -156,13 +156,29 @@ section.hero{padding:0}
 .card-fact li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:2px;background:var(--orange)}
 @media(max-width:800px){.maker .wrap{grid-template-columns:1fr;gap:30px}}
 
-.faq{background:var(--sec-e)}
+.prices{background:var(--sec-e)}
+.price-table{width:100%;max-width:900px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.price-table th,.price-table td{text-align:right;padding:16px 0 16px 20px;border-bottom:1px solid var(--line);vertical-align:baseline}
+.price-table th:first-child{text-align:left;padding-left:0}
+.price-table thead th{font-weight:500;font-size:.92rem;color:var(--mute);border-bottom:2px solid var(--head);padding-top:0;padding-bottom:10px}
+.price-table tbody th{font-weight:600;font-size:1.06rem;color:var(--head)}
+.price-table td{white-space:nowrap}
+.price-table td:nth-child(2){font-family:var(--disp);font-weight:700;font-size:1.6rem;line-height:1.1;color:var(--head)}
+.price-table td:nth-child(3){color:var(--mute)}
+.price-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 44px;margin-top:36px;font-size:.96rem;color:var(--mute)}
+.price-notes b{color:var(--head);font-weight:600}
+.price-foot{margin-top:26px;font-size:.92rem;color:var(--mute)}
+@media(max-width:860px){.price-notes{grid-template-columns:1fr}}
+@media(max-width:560px){.price-table th,.price-table td{padding-left:10px}.price-table thead th{font-size:.8rem;vertical-align:bottom}.price-table td:nth-child(2){font-size:1.25rem}.price-table td:nth-child(3){font-size:.88rem}}
+@media(max-width:360px){.price-table th,.price-table td{padding-left:6px}.price-table thead th{font-size:.72rem}.price-table tbody th{font-size:.95rem}.price-table td:nth-child(2){font-size:1.1rem}.price-table td:nth-child(3){font-size:.78rem}}
+
+.faq{background:var(--sec-f)}
 .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--card-shadow,none)}
 .faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 22px;font-family:var(--disp);font-weight:600;font-size:1.18rem;color:var(--head);position:relative;line-height:1.2}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:1.3rem;color:var(--orange)}
-.faq details[open] summary::after{content:"–"}
+.faq details[open] summary::after{content:"\2212"}
 .faq details p{padding:0 22px 20px;color:var(--mute);font-size:.98rem}
 @media(max-width:760px){.faq-list{grid-template-columns:1fr}}
 
@@ -314,6 +330,7 @@ footer a:hover{color:var(--orange)}
       <a href="#ablauf">Ablauf</a>
       <a href="#bueros">Im Büro</a>
       <a href="#funktionen">Funktionen</a>
+      <a href="#preise">Preise</a>
       <a href="#fragen">Fragen</a>
     </nav>
     <a class="tel" href="tel:+41798661885">+41 79 866 18 85<span> · anrufen</span></a>
@@ -328,7 +345,7 @@ footer a:hover{color:var(--orange)}
       <div class="hero-text">
         <span class="eyebrow">Software für Bauführer und Büro</span>
         <h1>Keine Regiestunde geht mehr <span class="hl">verloren.<svg class="spray" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C 50 10, 95 26, 150 16 S 250 8, 294 18"/></svg></span></h1>
-        <p class="lead">Jede Baustelle mit Rapporten, Nachträgen, Rechnungen und Kreditoren in einem Dossier. Der Polier liefert den Rapport vom Handy, im Büro wird aus Regie und Nachtrag mit einem Klick die Rechnung.</p>
+        <p class="lead">Jede Baustelle mit Rapporten, Nachträgen, Rechnungen und Kreditoren in einem Dossier. Der Polier liefert den Rapport vom Handy, im Büro wird aus Regie und Nachtrag mit einem Klick die Rechnung mit QR-Zahlteil.</p>
         <ul class="trust">
           <li>Von einem Bauführer entwickelt</li>
           <li>Am PC im Büro, am Handy auf dem Platz</li>
@@ -397,7 +414,7 @@ footer a:hover{color:var(--orange)}
         <li class="step">
           <span class="n">4</span>
           <h3>Rechnung mit einem Klick</h3>
-          <p>Unterschriebener Regierapport oder genehmigter Nachtrag, ein Klick, Rechnung als PDF. Die Grundlage springt auf «verrechnet».</p>
+          <p>Unterschriebener Regierapport oder genehmigter Nachtrag, ein Klick, Rechnung als PDF mit QR-Zahlteil. Sobald sie gestellt ist, springt die Grundlage auf «verrechnet» und die Rechnung ist gesperrt.</p>
         </li>
       </ol>
     </div>
@@ -418,12 +435,19 @@ footer a:hover{color:var(--orange)}
       </div>
       <div class="screen-row flip">
         <div class="screen-text">
-          <h3>Kreditoren mit Skonto-Wächter</h3>
-          <p>Lieferantenrechnungen je Baustelle, per QR-Code erfasst. Beim Visieren erscheinen die Materialzeilen aus den Rapporten zum Abgleich, und Lünse warnt, bevor eine Skontofrist abläuft.</p>
+          <h3>Offene Posten und Mahnungen</h3>
+          <p>Lünse zeigt beim Öffnen, welche Rechnung heute zu mahnen ist. Zahlungserinnerung, 1. und 2. Mahnung entstehen als PDF mit Verzugszins und QR-Zahlteil, verschickt wird über Ihr eigenes Mailprogramm. Den Kontoauszug laden Sie aus dem E-Banking und lesen ihn ein, die Zahlungen finden über die Referenz zur richtigen Rechnung.</p>
         </div>
-        <figure class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="bilder/buero-kreditoren.png" alt="Kreditorenliste mit Hinweis auf nutzbares Skonto und Fälligkeiten" width="1120" height="440" loading="lazy"></figure>
+        <figure class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="bilder/buero-rechnungen.png" alt="Offene Posten über alle Baustellen mit überfälliger Rechnung und fälliger 1. Mahnung" width="1120" height="760" loading="lazy"></figure>
       </div>
       <div class="screen-row">
+        <div class="screen-text">
+          <h3>Kreditoren mit Skonto-Wächter</h3>
+          <p>Lieferantenrechnungen je Baustelle, mit Netto, Vorsteuer und Zahlungsfrist. Beim Visieren erscheinen die Materialzeilen aus den Rapporten zum Abgleich, und Lünse warnt, bevor eine Skontofrist abläuft.</p>
+        </div>
+        <figure class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="bilder/buero-kreditoren.png" alt="Kreditorenliste mit Hinweis auf nutzbares Skonto und Fälligkeiten" width="1120" height="541" loading="lazy"></figure>
+      </div>
+      <div class="screen-row flip">
         <div class="screen-text">
           <h3>Controlling je Monat</h3>
           <p>Monatsabschluss mit Vorschlägen aus Rechnungen und Kreditoren. Ertrag, Selbstkosten, Ergebnis und Restbausumme je Baustelle, ohne Abtippen.</p>
@@ -442,10 +466,13 @@ footer a:hover{color:var(--orange)}
       <div class="feats">
         <div class="feat"><span class="tag">Überblick</span><h3>Dossier je Baustelle</h3><p>Leistung, Ergebnis, offene Nachträge, Pendenzen und Kreditoren auf einen Blick. Als PDF für die Bausitzung.</p></div>
         <div class="feat"><span class="tag">Absichern</span><h3>Nachträge</h3><p>Aus Regie-Einträgen erkannt, mit Fristen-Nachweis nach SIA 118 und versandfertigem PDF für den Bauherrn.</p></div>
-        <div class="feat"><span class="tag">Fakturieren</span><h3>Rechnung aus Regie und Nachtrag</h3><p>Aus Regierapport oder genehmigtem Nachtrag direkt die Rechnung. Offen, gestellt, bezahlt immer im Blick.</p></div>
-        <div class="feat"><span class="tag">Prüfen</span><h3>Kreditoren</h3><p>QR-Rechnung einlesen, Betrag und IBAN füllen sich selbst. Visieren mit Lieferschein-Abgleich, Skonto-Wächter.</p></div>
-        <div class="feat"><span class="tag">Offerieren</span><h3>Offerte &amp; Ausmass</h3><p>Gliederung nach NPK-Kapiteln mit Ihren eigenen Positionen und Preisen. Ausmass mit Grabenprofil, Mengen rechnen sich.</p></div>
-        <div class="feat"><span class="tag">Erfassen</span><h3>Rapport vom Platz</h3><p>Der Polier erfasst Team, Stunden, Maschinen und Material am Handy, auch ohne Empfang, und übergibt den Rapport ans Büro. Daraus die Stunden für den Treuhänder.</p></div>
+        <div class="feat"><span class="tag">Fakturieren</span><h3>Rechnung aus Regie und Nachtrag</h3><p>Aus Regierapport oder genehmigtem Nachtrag direkt die Rechnung mit QR-Zahlteil, mit oder ohne MWST. Gestellte Rechnungen sind gesperrt, korrigiert wird über ein Storno.</p></div>
+        <div class="feat"><span class="tag">Eintreiben</span><h3>Mahnwesen</h3><p>Drei Stufen mit Fristen, die Sie selbst festlegen. 5 % Verzugszins nach OR rechnet Lünse auf den Rappen aus.</p></div>
+        <div class="feat"><span class="tag">Abgleichen</span><h3>Kontoauszug einlesen</h3><p>Datei aus dem E-Banking (camt.053 oder camt.054). Zahlungen mit passender Referenz sind zugeordnet, den Rest bestätigen Sie von Hand.</p></div>
+        <div class="feat"><span class="tag">Prüfen</span><h3>Kreditoren</h3><p>QR-Rechnung mit dem Android-Handy scannen, Betrag und IBAN füllen sich selbst. Visieren mit Abgleich gegen das Material aus den Rapporten.</p></div>
+        <div class="feat"><span class="tag">Offerieren</span><h3>Offerte &amp; Ausmass</h3><p>Gliederung nach NPK-Kapiteln mit Ihren eigenen Positionen und Preisen. Der Grabenrechner liefert Aushub, Sand und Auffüllung. Aus der angenommenen Offerte wird per Klick die Baustelle.</p></div>
+        <div class="feat"><span class="tag">Erfassen</span><h3>Rapport vom Platz</h3><p>Der Polier erfasst Team, Stunden, Maschinen und Material am Handy, auch ohne Empfang, und übergibt den Rapport ans Büro.</p></div>
+        <div class="feat"><span class="tag">Abrechnen</span><h3>Stunden für den Treuhänder</h3><p>Stundenkonto je Mitarbeiter nach LMV, mit Absenzen und Reisezeiten aus den Rapporten. Export als Datei für Excel.</p></div>
       </div>
     </div>
   </section>
@@ -459,12 +486,36 @@ footer a:hover{color:var(--orange)}
       <div class="card-fact">
         <h3>Was das für Sie heisst</h3>
         <ul>
-          <li>Kein Verkäufer, sondern ein Berufskollege, der selbst täglich damit arbeitet.</li>
+          <li>Sie reden mit einem Berufskollegen, der selbst täglich damit arbeitet.</li>
           <li>Kurze Einarbeitung, weil Begriffe und Abläufe vom Bau kommen.</li>
-          <li>Für die Schweiz gebaut: NPK-Gliederung, MwSt 8.1 %, SIA 118, LMV-Stunden.</li>
+          <li>Für die Schweiz gebaut: NPK-Gliederung, QR-Rechnung, MWST, SIA 118, LMV-Stunden.</li>
           <li>Direkter Draht zum Entwickler statt Hotline-Warteschlange.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="prices" id="preise">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Einmal kaufen. Die ganze Firma arbeitet damit.</h2>
+        <p>Jede Lizenz enthält alle Funktionen, für beliebig viele Benutzer und Geräte in Ihrer Firma. Es zählt nur, wie viele Leute auf der Lohnliste stehen, Büro inklusive.</p>
+      </div>
+      <table class="price-table">
+        <thead><tr><th scope="col">Mitarbeitende</th><th scope="col">Lizenz, einmalig</th><th scope="col">Wartung pro Jahr, freiwillig</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">bis 5</th><td>CHF 1'990</td><td>CHF 398</td></tr>
+          <tr><th scope="row">6 bis 20</th><td>CHF 2'990</td><td>CHF 598</td></tr>
+          <tr><th scope="row">21 bis 50</th><td>CHF 4'590</td><td>CHF 918</td></tr>
+          <tr><th scope="row">über 50</th><td>ab CHF 6'490</td><td>20 % der Lizenz</td></tr>
+        </tbody>
+      </table>
+      <div class="price-notes">
+        <p><b>Testphase.</b> 30 Tage kostenlos an einer echten Baustelle. Passt es nicht, genügt vor Ablauf eine E-Mail. Ohne Absage gilt die Lizenz danach als gekauft.</p>
+        <p><b>Wartung.</b> Neue Versionen, Fehlerbehebungen und Support per E-Mail und Telefon. Ohne Wartung läuft Ihre Version unverändert weiter.</p>
+        <p><b>Vor Ort.</b> Einrichtung, Schulung und Anpassungen kosten CHF 120 pro Stunde, die Anfahrt CHF 1 pro Kilometer ab Wildegg, hin und zurück.</p>
+      </div>
+      <p class="price-foot">Alle Preise sind Endpreise in Schweizer Franken. Lünse ist derzeit nicht mehrwertsteuerpflichtig.</p>
     </div>
   </section>
 
@@ -480,11 +531,15 @@ footer a:hover{color:var(--orange)}
         </details>
         <details>
           <summary>Wo liegen meine Daten?</summary>
-          <p>Auf Ihren eigenen Geräten. Es gibt kein Konto und keine Cloud-Datenbank. Rapporte, Fotos und Rechnungen verlassen das Gerät nur, wenn Sie sie selbst weitergeben.</p>
+          <p>Auf Ihren eigenen Geräten, eine Cloud-Datenbank gibt es nicht. Für den Zugang melden Sie sich mit Ihrer E-Mail-Adresse und einem Einmal-Code an. Rapporte, Fotos und Rechnungen verlassen das Gerät nur, wenn Sie sie selbst weitergeben.</p>
         </details>
         <details>
           <summary>Wie kommt der Rapport vom Polier ins Büro?</summary>
-          <p>Der Polier drückt auf der Rapport-Karte «Übergeben» und schickt die Datei per WhatsApp oder E-Mail. Der Bauführer liest sie mit einem Klick ein, Fotos inklusive. Eine automatische Synchronisation zwischen Geräten ist der nächste Entwicklungsschritt.</p>
+          <p>Der Polier drückt auf der Rapport-Karte «Übergeben» und schickt die Datei per WhatsApp oder E-Mail. Der Bauführer liest sie mit einem Klick ein, Fotos inklusive.</p>
+        </details>
+        <details>
+          <summary>Können mehrere Personen gleichzeitig damit arbeiten?</summary>
+          <p>Heute hat jedes Gerät seinen eigenen Datenbestand. Rapporte wandern per Datei vom Polier ins Büro, einen automatischen Abgleich gibt es noch nicht. Ein gemeinsamer Server mit Benutzern ist angedacht, ein Datum dafür gibt es nicht.</p>
         </details>
         <details>
           <summary>Was passiert, wenn ein Gerät kaputtgeht?</summary>
@@ -492,7 +547,7 @@ footer a:hover{color:var(--orange)}
         </details>
         <details>
           <summary>Gibt es eine Sammelrechnung aus dem Ausmass?</summary>
-          <p>Noch nicht. Heute entsteht die Rechnung aus dem Regierapport oder dem Nachtrag. Rechnungen aus Ausmass und Einheitspreis mit Akonto- und Schlussrechnung entwickle ich gemeinsam mit den Pilotbetrieben.</p>
+          <p>Nein. Die Rechnung entsteht aus dem Regierapport, aus dem Nachtrag oder von Hand mit eigenem Titel und Betrag, zum Beispiel für ein Akonto. Eine Schlussrechnung aus Ausmass und Einheitspreisen kann Lünse heute nicht.</p>
         </details>
         <details>
           <summary>Macht Lünse auch die Löhne?</summary>
@@ -509,10 +564,10 @@ footer a:hover{color:var(--orange)}
         <p>Für den Start suche ich eine kleine Gruppe Pilotbetriebe, die Lünse zu Vorzugskonditionen einsetzen. Im Tausch gegen ehrliches Feedback und, wenn es passt, eine Referenz.</p>
       </div>
       <ul class="terms">
-        <li><span class="n">01</span><span>Reduzierter Pilotpreis inklusive erstem Jahr Wartung.</span></li>
-        <li><span class="n">02</span><span>30 Tage unverbindlich an einer echten Baustelle testen.</span></li>
+        <li><span class="n">01</span><span>Reduzierter Lizenzpreis, das erste Jahr Wartung ist inbegriffen.</span></li>
+        <li><span class="n">02</span><span>30 Tage kostenlos testen, Absage per E-Mail genügt.</span></li>
         <li><span class="n">03</span><span>Ihre Wünsche fliessen direkt in die Weiterentwicklung ein.</span></li>
-        <li><span class="n">04</span><span>Als Gründungskunde später Vorzugskonditionen auf neue Versionen.</span></li>
+        <li><span class="n">04</span><span>Rabatt auf eine spätere Cloud-Erweiterung.</span></li>
       </ul>
     </div>
   </section>
@@ -557,7 +612,7 @@ footer a:hover{color:var(--orange)}
   root.classList.add('js');
   document.querySelectorAll('.pipe-steps li').forEach(function(l){l.classList.remove('on');});
   // Einblenden
-  document.querySelectorAll('.sec-head,.prob,.feat,.faq details,.maker-quote,.card-fact,.pilot-text,.terms li,.contact .wrap>*').forEach(function(el){el.classList.add('rv');});
+  document.querySelectorAll('.sec-head,.prob,.feat,.faq details,.maker-quote,.card-fact,.price-table,.price-notes p,.pilot-text,.terms li,.contact .wrap>*').forEach(function(el){el.classList.add('rv');});
   document.querySelectorAll('.feats,.probs,.faq-list,.terms').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--i',i%3);});});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);if(e.target.classList.contains('pipe'))runPipe(e.target);});},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.rv,.screen-row,.steps,.pipe').forEach(function(el){io.observe(el);});
